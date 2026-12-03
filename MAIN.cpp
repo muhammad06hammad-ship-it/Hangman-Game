@@ -129,6 +129,15 @@ void main_menu() {
     cout << "Enter choice: ";
 }
 
+bool read_int(int &value) {
+    if (cin>>value) {
+        return true;
+    }
+    cin.clear();
+    cin.ignore(1000,'\n');
+    return false;
+}
+
 int main()
 {
 
