@@ -76,6 +76,15 @@ int load_words(Word words[])
 }
 
 
+void show_categories(Word words[], int count) {
+    cout<<endl;
+    cout<<"AVAILABLE CATEGORIES:"<<endl;
+    for (int i = 0; i < count; i++) {
+        cout << words[i].category << endl;
+    }
+
+}
+
 void print_hangman(int wrong)
 {
     cout<<endl<< "__________"<<endl;
@@ -110,6 +119,16 @@ void print_hangman(int wrong)
     cout<<"_|_________\n";
 }
 
+void main_menu() {
+    cout<<endl;
+    cout << "===== HANGMAN GAME ====="<<endl;
+    cout<<"------------------------------"<<endl;
+    cout << "1. Play Game"<<endl;
+    cout << "2. Display Categories"<<endl;
+    cout<<"-------------------------------"<<endl;
+    cout << "Enter choice: ";
+}
+
 int main()
 {
 
@@ -122,7 +141,9 @@ int main()
         cout << "No words available.\n";
         return 0;
     }
-    print_hangman(6);
+    int choice=-1;
+    main_menu();
+    cin>>choice;
 
     return 0;
 }
