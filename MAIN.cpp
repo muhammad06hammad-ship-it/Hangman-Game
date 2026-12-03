@@ -1,5 +1,56 @@
 #include <iostream>
+#include<fstream>
+#include<cstring>
 using namespace std;
+
+struct Word
+{
+    char category[30];
+    char word[30];
+};
+
+void to_upper_case(char word[])
+{
+    for (int i = 0; word[i] != '\0'; i++)
+    {
+        if (word[i] >= 'a' && word[i] <= 'z')
+        {
+            word[i] = word[i] - 32;
+        }
+    }
+}
+
+int load_words(Word words[])
+{
+    ifstream file("words.txt");
+
+    if (!file)
+    {
+        cout << "File not found!\n";
+        return 0;
+    }
+
+    int count = 0;
+
+    while (count < MAX &&
+           file.getline(words[count].category, 30, ':'))
+    {
+        if (!file.getline(words[count].word, 30))
+        {
+            break;
+        }
+
+        to_upper_case(words[count].word);
+
+        count++;
+    }
+
+    file.close();
+
+    return count;
+}
+
+
 void print_hangman(int wrong)
 {
     cout<<endl<< "__________"<<endl;
@@ -36,6 +87,17 @@ void print_hangman(int wrong)
 
 int main()
 {
+
+    Word words[MAX];
+
+    int count = load_words(words);
+
+    if (count == 0)
+    {
+        cout << "No words available.\n";
+        return 0;
+    }
     print_hangman(6);
+
     return 0;
 }
