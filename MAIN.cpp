@@ -2,12 +2,37 @@
 #include<fstream>
 #include<cstring>
 using namespace std;
-const int MAX = 100;
+ const int MAX = 100;
 struct Word
 {
     char category[30];
     char word[30];
 };
+
+struct Game {
+    char secret_word[30];
+    char hidden_word[30];
+    char secret_category[30];
+    char guessed_alphabets[26];
+    int total_guessed;
+    int total_wrong;
+};
+
+void start_game(Game &game,char word[],char category[]) {
+   strcpy(game.secret_word,word);
+    strcpy(game.secret_category,category);
+    int len=strlen(word);
+    for (int i=0;i<len;i++) {
+        game.hidden_word[i]='_' ;
+    }
+    game.hidden_word[len]='\0';
+    game.total_guessed=0;
+    game.total_wrong=0;
+}
+
+bool check_win(Game game) {
+    return strcmp(game.secret_word,game.hidden_word)==0;
+}
 
 void to_upper_case(char word[])
 {
