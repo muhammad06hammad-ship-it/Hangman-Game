@@ -38,7 +38,7 @@ void show_word(Game game) {
     cout<<endl;
     cout<<"CATEGORY: "<<game.secret_category<<endl;
     cout<<"WORD: ";
-    for (int i=0;game.hidden_word[i]!='\0';i++) {
+    for (int i=0;game.hidden_word[i]!='\0' ;i++) {
         cout<<game.hidden_word[i]<<" ";
     }
     cout<<endl;
