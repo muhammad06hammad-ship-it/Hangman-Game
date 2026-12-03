@@ -2,7 +2,7 @@
 #include<fstream>
 #include<cstring>
 using namespace std;
-
+const int MAX = 100;
 struct Word
 {
     char category[30];
