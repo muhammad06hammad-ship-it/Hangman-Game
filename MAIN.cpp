@@ -34,6 +34,17 @@ bool check_win(Game game) {
     return strcmp(game.secret_word,game.hidden_word)==0;
 }
 
+void show_word(Game game) {
+    cout<<endl;
+    cout<<"CATEGORY: "<<game.secret_category<<endl;
+    cout<<"WORD: ";
+    for (int i=0;game.hidden_word[i]!='\0';i++) {
+        cout<<game.hidden_word[i]<<" ";
+    }
+    cout<<endl;
+    cout<<"WRONG GUESSES: "<<game.total_wrong<<"/6"<<endl;
+}
+
 void to_upper_case(char word[])
 {
     for (int i = 0; word[i] != '\0'; i++)
