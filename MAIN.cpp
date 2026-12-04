@@ -30,6 +30,45 @@ void start_game(Game &game,char word[],char category[]) {
     game.total_wrong=0;
 }
 
+void guess_alphabet(Game &game, char alphabet) {
+    if (alphabet>='a'&&alphabet<='z') {
+        alphabet=alphabet-32;
+    }
+
+    if (alphabet<'A'&&alphabet>'Z') {
+        cout<<"enter a valid alphabet"<<endl;
+        return;
+    }
+
+    for (int i=0;i<game.total_guessed;i++) {
+        if (game.guessed_alphabets[i]==alphabet) {
+            cout<<"You have already guessed this alphabet"<<endl;
+            return;
+        }
+    }
+
+    game.guessed_alphabets[game.total_guessed]=alphabet;
+    game.total_guessed++;
+
+    bool found=false;
+
+    for (int i=0;game.secret_word[i]!='\0';i++) {
+        if (game.secret_word[i]==alphabet) {
+            game.hidden_word[i]=alphabet;
+          found=true;
+        }
+    }
+
+    if (found) {
+        cout<<"CORRECT GUESS"<<endl;
+    }
+    else {
+        cout<<"WRONG GUESS"<<endl;
+        game.total_wrong++;
+    }
+
+}
+
 bool check_win(Game game) {
     return strcmp(game.secret_word,game.hidden_word)==0;
 }
@@ -151,7 +190,6 @@ bool read_int(int &value) {
 
 int main()
 {
-
     Word words[MAX];
 
     int count = load_words(words);
