@@ -75,7 +75,7 @@ bool check_win(const Game &game) {
     return strcmp(game.secret_word,game.hidden_word)==0;
 }
 
-void show_word(Game game) {
+void show_word(const Game &game) {
     cout<<endl;
     cout<<"CATEGORY: "<<game.secret_category<<endl;
     cout<<"WORD: ";
