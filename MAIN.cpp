@@ -192,6 +192,7 @@ bool read_int(int &value) {
 
 int main()
 {
+    srand(time(NULL));
     Word words[MAX];
     Game game;
 
