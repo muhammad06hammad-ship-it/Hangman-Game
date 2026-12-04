@@ -221,8 +221,25 @@ int main()
         return 0;
     }
     int choice=-1;
-    main_menu();
-    cin>>choice;
+    int choice = -1;
+
+    while (true)
+    {
+        main_menu();
+
+        if (!read_int(choice))
+        {
+            cout << "Please enter numbers only!" << endl;
+            continue;
+        }
+
+        if (choice == 1 || choice == 2)
+        {
+            break;
+        }
+
+        cout << "Please enter a valid choice!" << endl;
+    }
 
     switch (choice) {
         case 1: {
