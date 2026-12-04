@@ -37,7 +37,7 @@ void guess_alphabet(Game &game, char alphabet) {
         alphabet=alphabet-32;
     }
 
-    if (alphabet<'A'&&alphabet>'Z') {
+    if (alphabet<'A'||alphabet>'Z') {
         cout<<"enter a valid alphabet"<<endl;
         return;
     }
@@ -139,37 +139,54 @@ void show_categories(Word words[], int count) {
 
 void print_hangman(int wrong)
 {
-    cout<<endl<< "__________"<<endl;
-    cout<<" |/     |"<<endl;
-    if (wrong>=1)
-        cout<<" |      O\n";
-    else
-        cout<<" |\n";
-    if (wrong>=2)
-        cout<<" |      |\n";
-    else
-        cout<<" |\n";
-    if (wrong>=3)
-        cout<<" |     /";
-    else
-        cout<<" |      ";
-    if (wrong>=2)
-        cout<<"|";
-    else
-        cout<<" ";
-    if (wrong>=4)
-        cout<<"\\"<<endl;
-    if (wrong>=5)
-        cout<<" |     /";
-    else
-        cout <<" |      ";
-    if (wrong>=6)
-        cout << " \\";
+    cout << endl;
+    cout << "__________" << endl;
+    cout << " |/     |" << endl;
 
-    cout<<endl;
-    cout<<" |"<<endl;
-    cout<<"_|_________\n";
+    if (wrong >= 1) {
+        cout << " |      O" << endl;
+    }
+    else {
+        cout << " |" << endl;
+    }
+    cout << " |     ";
+
+    if (wrong >= 3) {
+        cout << "/";
+    }
+    else {
+        cout << " ";
+    }
+    if (wrong >= 2) {
+        cout << "|";
+    }
+    else {
+        cout << " ";
+    }
+
+    if (wrong >= 4) {
+        cout << "\\";
+    }
+    cout << endl;
+
+    cout << " |     ";
+
+    if (wrong >= 5) {
+        cout << "/";
+    }
+    else {
+        cout << " ";
+    }
+    cout << " ";
+
+    if (wrong >= 6) {
+        cout << "\\";
+    }
+    cout << endl;
+    cout << " |" << endl;
+    cout << "_|_________" << endl;
 }
+
 
 void main_menu() {
     cout<<endl;
