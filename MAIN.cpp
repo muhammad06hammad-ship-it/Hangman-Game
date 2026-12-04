@@ -71,7 +71,7 @@ void guess_alphabet(Game &game, char alphabet) {
 
 }
 
-bool check_win(Game game) {
+bool check_win(const Game &game) {
     return strcmp(game.secret_word,game.hidden_word)==0;
 }
 
@@ -221,7 +221,6 @@ int main()
         return 0;
     }
     int choice=-1;
-    int choice = -1;
 
     while (true)
     {
