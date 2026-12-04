@@ -1,7 +1,7 @@
 #include <iostream>
 #include<fstream>
 #include<cstring>
-#include<cstblib>
+#include<cstdlib>
 #include<ctime>
 using namespace std;
  const int MAX = 100;
@@ -207,7 +207,7 @@ int main()
     cin>>choice;
 
     switch (choice) {
-        case 1:
+        case 1: {
             int random_number=rand()%count;
             char random_word[30];
             char random_category[30];
@@ -246,14 +246,16 @@ int main()
                 cout << "The Actual word was: "
                      << game.secret_word << endl;
             }
-
-        case 2:
+            break;
+        }
+        case 2: {
             show_categories(words, count);
             break;
-
-        default:
+        }
+        default: {
             cout << "Please enter a valid choice!"<<endl;
             break;
+        }
     }
 
     return 0;
