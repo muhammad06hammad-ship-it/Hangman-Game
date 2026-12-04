@@ -1,6 +1,8 @@
 #include <iostream>
 #include<fstream>
 #include<cstring>
+#include<cstblib>
+#include<ctime>
 using namespace std;
  const int MAX = 100;
 struct Word
@@ -191,6 +193,7 @@ bool read_int(int &value) {
 int main()
 {
     Word words[MAX];
+    Game game;
 
     int count = load_words(words);
 
@@ -202,6 +205,56 @@ int main()
     int choice=-1;
     main_menu();
     cin>>choice;
+
+    switch (choice) {
+        case 1:
+            int random_number=rand()%count;
+            char random_word[30];
+            char random_category[30];
+
+            strcpy(random_word,words[random_number].word);
+            strcpy(random_category,words[random_number].category);
+
+            start_game(game, random_word, random_category);
+
+            while (game.total_wrong < 6 && !check_win(game)) {
+                show_word(game);
+                print_hangman(game.total_wrong);
+
+                char entered_word[30];
+                cout << "Enter one alphabet: ";
+                cin >> entered_word;
+
+                if (strlen(entered_word) != 1)
+                {
+                    cout << "Please enter only ONE character!"<<endl;
+                    continue;
+                }
+                guess_alphabet(game, entered_word[0]);
+            }
+
+            show_word(game);
+            print_hangman(game.total_wrong);
+
+            if (check_win(game))
+            {
+                cout << "YOU WIN!"<<endl;
+            }
+            else
+            {
+                cout << "YOU LOSE!"<<endl;
+                cout << "The Actual word was: "
+                     << game.secret_word << endl;
+            }
+
+        case 2:
+            show_categories(words, count);
+            break;
+
+        default:
+            cout << "Please enter a valid choice!"<<endl;
+            break;
+    }
 
     return 0;
 }
