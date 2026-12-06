@@ -132,7 +132,16 @@ void show_categories(Word words[], int count) {
     cout<<endl;
     cout<<"AVAILABLE CATEGORIES:"<<endl;
     for (int i = 0; i < count; i++) {
-        cout << words[i].category << endl;
+        bool duplicate=false;
+        for (int j = 0; j < i; j++) {
+           if (strcmp(words[i].category, words[j].category)==0) {
+               duplicate=true;
+               break;
+           }
+        }
+        if (!duplicate) {
+            cout<<words[i].category<<endl;
+        }
     }
 
 }
