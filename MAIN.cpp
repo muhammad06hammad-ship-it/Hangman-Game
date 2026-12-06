@@ -216,6 +216,53 @@ bool read_int(int &value) {
     return false;
 }
 
+void two_player_mode() {
+    Game game;
+    char word[30];
+    char category[30];
+
+    cout<<"====TWO PLAYER MODE===="<<endl;
+    cout<<"PLAYER 1:"<<endl;
+    cout<<"Enter category:";
+    cin>>category;
+
+    to_upper_case(category);
+    cout<<endl<<"Enter word:";
+    cin>>word;
+
+    start_game(game,word,category);
+
+    cout<<"PLAYER 2:"<<endl;
+
+    while (game.total_wrong <6 && !check_win(game)) {
+        show_word(game);
+        print_hangman(game.total_wrong);
+         char entered_word[30];
+
+        cout<<"Enter an alphabet :";
+        cin>>entered_word;
+
+        if (strlen(entered_word) !=1) {
+            cout<<"enter only one alphabet!"<<endl;
+            continue;
+        }
+        guess_alphabet(game,entered_word[0]);
+
+    }
+
+    show_word(game);
+    print_hangman(game.total_wrong);
+
+    if (check_win(game)) {
+        cout<<"PLAYER 2 WINS!!!"<<endl;
+    }
+    else {
+        cout<<"PLAYER 2 LOSES!!!"<<endl;
+        cout<<"The actual word was "<<game.secret_word<<endl;
+    }
+
+}
+
 int main()
 {
     srand(time(NULL));
