@@ -263,6 +263,28 @@ void two_player_mode() {
 
 }
 
+void game_hint(Game &game) {
+    bool given_hint=false;
+    for (int i=0;game.secret_word[i]!='\0';i++) {
+        if (game.hidden_word[i] == '_') {
+            char alphabet=game.secret_word[i];
+            for (int j=0;game.secret_word[j]!='\0';j++) {
+                if (game.secret_word[j] == alphabet) {
+                    game.hidden_word[i] = alphabet;
+                }
+            }
+
+            cout<<"THE SECRET ALPHABET IS :"<<game.secret_word<<endl;
+            given_hint=true;
+            break;
+        }
+    }
+    if (!given_hint) {
+        cout<<"THE WHOLE WORD IS ALREADY GUESSED!, NO HINT AVAILABLE"<<endl;
+    }
+
+}
+
 int main()
 {
     srand(time(NULL));
