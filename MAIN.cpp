@@ -260,6 +260,10 @@ void main_menu() {
     cout<<"------------------------------"<<endl;
     cout << "1. Play Game"<<endl;
     cout << "2. Display Categories"<<endl;
+    cout << "3. Two Player Mode" << endl;
+    cout << "4. Computer Mode" << endl;
+    cout << "5. Game Statistics" << endl;
+    cout << "6. Exit" << endl;
     cout<<"-------------------------------"<<endl;
     cout << "Enter choice: ";
 }
