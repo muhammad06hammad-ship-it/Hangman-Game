@@ -317,11 +317,11 @@ void game_hint(Game &game) {
             char alphabet=game.secret_word[i];
             for (int j=0;game.secret_word[j]!='\0';j++) {
                 if (game.secret_word[j] == alphabet) {
-                    game.hidden_word[i] = alphabet;
+                    game.hidden_word[j] = alphabet;
                 }
             }
 
-            cout<<"THE SECRET ALPHABET IS :"<<game.secret_word<<endl;
+            cout<<"THE SECRET ALPHABET IS :"<<alphabet<<endl;
             given_hint=true;
             break;
         }
