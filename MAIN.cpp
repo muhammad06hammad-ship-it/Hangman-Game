@@ -27,6 +27,23 @@ struct Statistics {
     int total_wrong_guesses=0;
 };
 
+void update_statistics(Statistics &stats, const Game &game, bool won);
+void show_statistics(const Statistics &stats);
+void start_game(Game &game, char word[], char category[]);
+void guess_alphabet(Game &game, char alphabet);
+bool check_win(const Game &game);
+void show_word(const Game &game);
+void to_upper_case(char word[]);
+int load_words(Word words[]);
+void show_categories(Word words[], int count);
+void print_hangman(int wrong);
+void computer_mode(Statistics &stats);
+void main_menu();
+bool read_int(int &value);
+void two_player_mode(Statistics &stats);
+void game_hint(Game &game);
+
+
 void update_statistics(Statistics &stats, const Game &game, bool won) {
     stats.total_games++;
     stats.total_wrong_guesses += game.total_wrong;
@@ -59,6 +76,10 @@ void start_game(Game &game,char word[],char category[]) {
     game.hidden_word[len]='\0';
     game.total_guessed=0;
     game.total_wrong=0;
+    for (int i = 0; i < 26; i++)
+    {
+        game.guessed_alphabets[i] = '\0';
+    }
 }
 
 void guess_alphabet(Game &game, char alphabet) {
@@ -78,8 +99,11 @@ void guess_alphabet(Game &game, char alphabet) {
         }
     }
 
-    game.guessed_alphabets[game.total_guessed]=alphabet;
-    game.total_guessed++;
+    if (game.total_guessed < 26)
+    {
+        game.guessed_alphabets[game.total_guessed] = alphabet;
+        game.total_guessed++;
+    }
 
     bool found=false;
 
@@ -328,17 +352,25 @@ void two_player_mode(Statistics &stats) {
     while (game.total_wrong <6 && !check_win(game)) {
         show_word(game);
         print_hangman(game.total_wrong);
-         char entered_word[30];
+        char entered_word[30];
 
-        cout<<"Enter an alphabet :";
+        cout << "Enter an alphabet (or ? for hint): ";
         cin.width(30);
-        cin>>entered_word;
+        cin >> entered_word;
 
-        if (strlen(entered_word) !=1) {
-            cout<<"enter only one alphabet!"<<endl;
+        if (strcmp(entered_word, "?") == 0)
+        {
+            game_hint(game);
             continue;
         }
-        guess_alphabet(game,entered_word[0]);
+
+        if (strlen(entered_word) != 1)
+        {
+            cout << "Enter only one alphabet!" << endl;
+            continue;
+        }
+
+        guess_alphabet(game, entered_word[0]);
 
     }
 
@@ -367,7 +399,11 @@ void game_hint(Game &game) {
                     game.hidden_word[j] = alphabet;
                 }
             }
-
+            if (game.total_guessed < 26)
+            {
+                game.guessed_alphabets[game.total_guessed] = alphabet;
+                game.total_guessed++;
+            }
             cout<<"THE SECRET ALPHABET IS :"<<alphabet<<endl;
             given_hint=true;
             break;
@@ -431,9 +467,16 @@ int main()
                 print_hangman(game.total_wrong);
 
                 char entered_word[30];
-                cout << "Enter one alphabet: ";
+
+                cout << "\nEnter one alphabet (or ? for hint): ";
                 cin.width(30);
                 cin >> entered_word;
+
+                if (strcmp(entered_word, "?") == 0)
+                {
+                    game_hint(game);
+                    continue;
+                }
 
                 if (strlen(entered_word) != 1)
                 {
