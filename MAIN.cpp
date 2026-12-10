@@ -27,6 +27,28 @@ struct Statistics {
     int total_wrong_guesses=0;
 };
 
+void update_statistics(Statistics &stats, const Game &game, bool won) {
+    stats.total_games++;
+    stats.total_wrong_guesses += game.total_wrong;
+    if (won)
+    {
+        stats.games_won++;
+    }
+    else
+    {
+        stats.games_lost++;
+    }
+}
+
+void show_statistics(const Statistics &stats) {
+    cout << "\n===== GAME STATISTICS =====" << endl;
+    cout << "Total Games: " << stats.total_games << endl;
+    cout << "Games Won: " << stats.games_won << endl;
+    cout << "Games Lost: " << stats.games_lost << endl;
+    cout << "Total Wrong Guesses: " << stats.total_wrong_guesses << endl;
+}
+
+
 void start_game(Game &game,char word[],char category[]) {
    strcpy(game.secret_word,word);
     strcpy(game.secret_category,category);
@@ -206,7 +228,7 @@ void print_hangman(int wrong)
 
 
 
-void computer_mode() {
+void computer_mode(Statistics &stats) {
     Game game;
     char word[30];
     char category[30];
@@ -247,10 +269,12 @@ void computer_mode() {
     print_hangman(game.total_wrong);
     if (check_win(game)) {
         cout<<endl<<"COMPUTER WINS!"<<endl;
+        update_statistics(stats, game, true);
     }
     else {
         cout<<endl<<"COMPUTER LOSES!"<<endl;
         cout<<"The actual word was: "<<game.secret_word<<endl;
+        update_statistics(stats, game, false);
     }
 }
 
@@ -277,7 +301,8 @@ bool read_int(int &value) {
     return false;
 }
 
-void two_player_mode() {
+
+void two_player_mode(Statistics &stats) {
     Game game;
     char word[30];
     char category[30];
@@ -306,6 +331,7 @@ void two_player_mode() {
          char entered_word[30];
 
         cout<<"Enter an alphabet :";
+        cin.width(30);
         cin>>entered_word;
 
         if (strlen(entered_word) !=1) {
@@ -321,10 +347,12 @@ void two_player_mode() {
 
     if (check_win(game)) {
         cout<<"PLAYER 2 WINS!!!"<<endl;
+        update_statistics(stats, game, true);
     }
     else {
         cout<<"PLAYER 2 LOSES!!!"<<endl;
         cout<<"The actual word was "<<game.secret_word<<endl;
+        update_statistics(stats, game, false);
     }
 
 }
@@ -351,46 +379,13 @@ void game_hint(Game &game) {
 
 }
 
-void update_statistics(Statistics &stats, const Game &game, bool won) {
-    stats.total_games++;
-    stats.total_wrong_guesses += game.total_wrong;
-    if (check_win(game))
-    {
-        cout << "YOU WIN!" << endl;
-
-        update_statistics(stats, game, true);
-    }
-    else
-    {
-        cout << "YOU LOSE!" << endl;
-        cout << "The Actual word was: "
-             << game.secret_word << endl;
-
-        update_statistics(stats, game, false);
-    }
-}
-
-void show_statistics(const Statistics &stats) {
-    cout << "\n===== GAME STATISTICS =====" << endl;
-    cout << "Total Games: " << stats.total_games << endl;
-    cout << "Games Won: " << stats.games_won << endl;
-    cout << "Games Lost: " << stats.games_lost << endl;
-    cout << "Total Wrong Guesses: " << stats.total_wrong_guesses << endl;
-}
-
 int main()
 {
     srand(time(NULL));
     Word words[MAX];
     Game game;
-
+    Statistics stats;
     int count = load_words(words);
-
-    if (count == 0)
-    {
-        cout << "No words available.\n";
-        return 0;
-    }
     int choice=-1;
 
     while (true)
@@ -403,16 +398,25 @@ int main()
             continue;
         }
 
-        if (choice == 1 || choice == 2)
+        if (choice < 1 || choice > 6)
         {
+            cout << "Please enter a valid choice!" << endl;
+            continue;
+        }
+
+        if (choice == 6)
+        {
+            cout << "GAME END!-THANKS FOR PLAYING!" << endl;
             break;
         }
 
-        cout << "Please enter a valid choice!" << endl;
-    }
-
     switch (choice) {
         case 1: {
+            if (count == 0)
+            {
+                cout << "No words available!" << endl;
+                break;
+            }
             int random_number=rand()%count;
             char random_word[30];
             char random_category[30];
@@ -428,6 +432,7 @@ int main()
 
                 char entered_word[30];
                 cout << "Enter one alphabet: ";
+                cin.width(30);
                 cin >> entered_word;
 
                 if (strlen(entered_word) != 1)
@@ -444,22 +449,41 @@ int main()
             if (check_win(game))
             {
                 cout << "YOU WIN!"<<endl;
+                update_statistics(stats, game, true);
             }
             else
             {
                 cout << "YOU LOSE!"<<endl;
                 cout << "The Actual word was: "
                      << game.secret_word << endl;
+                update_statistics(stats, game, false);
             }
             break;
         }
         case 2: {
+            if (count == 0)
+            {
+                cout << "No categories available!" << endl;
+                break;
+            }
             show_categories(words, count);
             break;
         }
-        default: {
-            cout << "Please enter a valid choice!"<<endl;
+        case 3:
+        {
+            two_player_mode(stats);
             break;
+        }
+        case 4:
+        {
+            computer_mode(stats);
+            break;
+        }
+        case 5:
+        {
+            show_statistics(stats);
+            break;
+         }
         }
     }
 
