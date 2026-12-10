@@ -20,6 +20,13 @@ struct Game {
     int total_wrong;
 };
 
+struct Statistics {
+    int total_games=0;
+    int games_won=0;
+    int games_lost=0;
+    int total_wrong_guesses=0;
+};
+
 void start_game(Game &game,char word[],char category[]) {
    strcpy(game.secret_word,word);
     strcpy(game.secret_category,category);
@@ -338,6 +345,25 @@ void game_hint(Game &game) {
         cout<<"THE WHOLE WORD IS ALREADY GUESSED!, NO HINT AVAILABLE"<<endl;
     }
 
+}
+
+void update_statistics(Statistics &stats, const Game &game, bool won) {
+    stats.total_games++;
+    stats.total_wrong_guesses += game.total_wrong;
+    if (won) {
+        stats.games_won++;
+    }
+    else {
+        stats.games_lost++;
+    }
+}
+
+void show_statistics(const Statistics &stats) {
+    cout << "\n===== GAME STATISTICS =====" << endl;
+    cout << "Total Games: " << stats.total_games << endl;
+    cout << "Games Won: " << stats.games_won << endl;
+    cout << "Games Lost: " << stats.games_lost << endl;
+    cout << "Total Wrong Guesses: " << stats.total_wrong_guesses << endl;
 }
 
 int main()
