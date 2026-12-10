@@ -197,6 +197,48 @@ void print_hangman(int wrong)
 }
 
 
+
+
+void computer_mode() {
+    Game game;
+    char word[30];
+    char category[30];
+    cout<<endl<<"===== COMPUTER MODE =====" << endl;
+    cout<<endl;
+    cout<<"PLAYER" << endl;
+    cout<<"Enter category: ";
+    cin.width(30);
+    cin>>category;
+    cin.ignore(1000, '\n');
+    to_upper_case(category);
+    cout<<"Enter secret word: ";
+    cin.width(30);
+    cin>>word;
+    cin.ignore(1000, '\n');
+    to_upper_case(word);
+    start_game(game, word, category);
+    cout<<endl<<"COMPUTER'S TURN"<<endl;
+    while (game.total_wrong<6 && !check_win(game)) {
+        show_word(game);
+        print_hangman(game.total_wrong);
+        char alphabet;
+        do {
+            alphabet = 'A' + rand() % 26;
+        } while (strchr(game.guessed_alphabets, alphabet) != NULL);
+        cout<<"Computer guesses: "<<alphabet<< endl;
+        guess_alphabet(game,alphabet);
+    }
+    show_word(game);
+    print_hangman(game.total_wrong);
+    if (check_win(game)) {
+        cout <<"COMPUTER WINS!"<<endl;
+    }
+    else {
+        cout<<"COMPUTER LOSES!"<<endl;
+        cout<<"The actual word was: "<<game.secret_word<<endl;
+    }
+}
+
 void main_menu() {
     cout<<endl;
     cout << "===== HANGMAN GAME ====="<<endl;
