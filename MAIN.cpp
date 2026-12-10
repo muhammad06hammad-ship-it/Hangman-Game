@@ -224,11 +224,16 @@ void two_player_mode() {
     cout<<"====TWO PLAYER MODE===="<<endl;
     cout<<"PLAYER 1:"<<endl;
     cout<<"Enter category:";
+    cin.width(30);
     cin>>category;
-
+    cin.ignore(1000,'\n');
     to_upper_case(category);
     cout<<endl<<"Enter word:";
+    cin.width(30);
     cin>>word;
+    cin.ignore(1000,'\n');
+    to_upper_case(word);
+
 
     start_game(game,word,category);
 
