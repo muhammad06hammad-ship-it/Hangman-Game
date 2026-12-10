@@ -350,11 +350,19 @@ void game_hint(Game &game) {
 void update_statistics(Statistics &stats, const Game &game, bool won) {
     stats.total_games++;
     stats.total_wrong_guesses += game.total_wrong;
-    if (won) {
-        stats.games_won++;
+    if (check_win(game))
+    {
+        cout << "YOU WIN!" << endl;
+
+        update_statistics(stats, game, true);
     }
-    else {
-        stats.games_lost++;
+    else
+    {
+        cout << "YOU LOSE!" << endl;
+        cout << "The Actual word was: "
+             << game.secret_word << endl;
+
+        update_statistics(stats, game, false);
     }
 }
 
