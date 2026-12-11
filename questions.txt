@@ -1,0 +1,95 @@
+Science|What is the closest planet to the Sun?|MERCURY
+Science|Which planet is known as the Red Planet?|MARS
+Science|What gas do humans need to breathe?|OXYGEN
+Science|What is the chemical symbol for gold?|AU
+Science|How many bones are there in an adult human body?|206
+Science|What is the center of an atom called?|NUCLEUS
+Science|Which organ pumps blood throughout the body?|HEART
+Science|What is the boiling point of water in Celsius?|100
+Science|Which gas do plants absorb from the atmosphere?|CARBON DIOXIDE
+Science|What force pulls objects toward Earth?|GRAVITY
+Science|What is the largest planet in our solar system?|JUPITER
+Science|Which part of a plant absorbs water from soil?|ROOTS
+Science|What is the chemical formula of water?|H2O
+Science|How many planets are in our solar system?|8
+Science|Which vitamin is produced when skin is exposed to sunlight?|VITAMIN D
+
+History|Who was the founder of Pakistan?|QUAID E AZAM
+History|In which year did Pakistan become independent?|1947
+History|Who was the first Governor General of Pakistan?|QUAID E AZAM
+History|Who was the first Prime Minister of Pakistan?|LIAQUAT ALI KHAN
+History|Who built the Taj Mahal?|SHAH JAHAN
+History|Which ancient civilization built the pyramids of Giza?|EGYPTIANS
+History|Who was the first president of the United States?|GEORGE WASHINGTON
+History|In which year did World War Two end?|1945
+History|Who discovered the sea route to India from Europe?|VASCO DA GAMA
+History|Which empire was ruled by Julius Caesar?|ROMAN EMPIRE
+History|Who was known as the Iron Lady of Britain?|MARGARET THATCHER
+History|In which year did the Berlin Wall fall?|1989
+History|Who was the first woman to fly solo across the Atlantic?|AMELIA EARHART
+History|Which city was the capital of the Ottoman Empire?|ISTANBUL
+History|Who was the first Mughal emperor of India?|BABAR
+
+Programming|What does CPU stand for?|CENTRAL PROCESSING UNIT
+Programming|What does RAM stand for?|RANDOM ACCESS MEMORY
+Programming|Which programming language uses cout for output?|C++
+Programming|Which symbol is used to end a statement in C++?|SEMICOLON
+Programming|Which loop executes at least once in C++?|DO WHILE
+Programming|What is the index of the first element in an array?|0
+Programming|Which keyword is used to define a structure in C++?|STRUCT
+Programming|Which operator is used to get the address of a variable?|&
+Programming|What does IDE stand for?|INTEGRATED DEVELOPMENT ENVIRONMENT
+Programming|Which data type stores a single character in C++?|CHAR
+Programming|Which keyword is used to create a constant variable?|CONST
+Programming|Which function is the starting point of a C++ program?|MAIN
+Programming|Which library is commonly used for input and output in C++?|IOSTREAM
+Programming|What does EOF stand for?|END OF FILE
+Programming|Which operator is used for comparison of equality in C++?|==
+
+Geography|What is the largest continent in the world?|ASIA
+Geography|What is the capital of Pakistan?|ISLAMABAD
+Geography|Which is the largest ocean in the world?|PACIFIC OCEAN
+Geography|Which country has the largest population?|INDIA
+Geography|What is the capital of Japan?|TOKYO
+Geography|Which desert is located in Pakistan?|THAR
+Geography|Which mountain is the highest in the world?|MOUNT EVEREST
+Geography|What is the capital of France?|PARIS
+Geography|Which river flows through Egypt?|NILE
+Geography|Which country is famous for the Great Wall?|CHINA
+Geography|What is the smallest continent?|AUSTRALIA
+Geography|Which country is shaped like a boot?|ITALY
+Geography|What is the capital of Saudi Arabia?|RIYADH
+Geography|Which ocean lies between Africa and Australia?|INDIAN OCEAN
+Geography|Which is the largest country by land area?|RUSSIA
+
+Mathematics|What is 12 multiplied by 12?|144
+Mathematics|What is the square root of 81?|9
+Mathematics|How many degrees are in a right angle?|90
+Mathematics|What is 15 percent of 200?|30
+Mathematics|What is the value of pi rounded to two decimal places?|3.14
+Mathematics|What is 25 squared?|625
+Mathematics|What is 100 divided by 4?|25
+Mathematics|What is the smallest prime number?|2
+Mathematics|How many sides does a hexagon have?|6
+Mathematics|What is 7 cubed?|343
+Mathematics|What is 50 percent of 90?|45
+Mathematics|What is the sum of angles in a triangle?|180
+Mathematics|What is 144 divided by 12?|12
+Mathematics|What is the Roman numeral for 10?|X
+Mathematics|What is 19 plus 23?|42
+
+Sports|How many players are on a football team on the field?|11
+Sports|Which sport is associated with Wimbledon?|TENNIS
+Sports|How many players are there in a cricket team?|11
+Sports|Which country won the FIFA World Cup in 2022?|ARGENTINA
+Sports|What is the national sport of Pakistan?|FIELD HOCKEY
+Sports|How many rings are in the Olympic symbol?|5
+Sports|Which sport uses a shuttlecock?|BADMINTON
+Sports|How many runs are scored for a boundary in cricket without bouncing?|6
+Sports|Which country hosted the 2016 Summer Olympics?|BRAZIL
+Sports|What is the maximum score with one dart in darts?|60
+Sports|Which sport is played at the Super Bowl?|AMERICAN FOOTBALL
+Sports|How many points is a free throw worth in basketball?|1
+Sports|Which sport uses the terms checkmate and castling?|CHESS
+Sports|How many players from one team play on a basketball court?|5
+Sports|Which country is famous for the martial art Taekwondo?|SOUTH KOREA
