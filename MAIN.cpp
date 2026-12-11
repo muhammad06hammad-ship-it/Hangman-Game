@@ -52,6 +52,7 @@ void game_hint(Game &game);
 void number_guessing_mode(Statistics &stats);
 int load_math_questions(MathQuestion questions[]);
 void show_math_categories(MathQuestion questions[], int count);
+void play_number_game(MathQuestion questions[], int count, string category, Statistics &stats);
 
 
 
