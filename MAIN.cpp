@@ -274,6 +274,10 @@ void computer_mode(Statistics &stats) {
     while (game.total_wrong<6 && !check_win(game)) {
         show_word(game);
         print_hangman(game.total_wrong);
+        if (game.total_guessed >= 26)
+        {
+            break;
+        }
         char alphabet;
         bool already_guessed;
         do {
@@ -316,12 +320,21 @@ void main_menu() {
     cout << "Enter choice: ";
 }
 
-bool read_int(int &value) {
-    if (cin>>value) {
+bool read_int(int &value)
+{
+    if (cin >> value)
+    {
+        char extra;
+        if (cin.get(extra) && extra != '\n')
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            return false;
+        }
         return true;
     }
     cin.clear();
-    cin.ignore(1000,'\n');
+    cin.ignore(1000, '\n');
     return false;
 }
 
@@ -390,6 +403,11 @@ void two_player_mode(Statistics &stats) {
 }
 
 void game_hint(Game &game) {
+    if (game.total_wrong >= 6 || check_win(game))
+    {
+        cout << "No hint available! The game is over." << endl;
+        return;
+    }
     bool given_hint=false;
     for (int i=0;game.secret_word[i]!='\0';i++) {
         if (game.hidden_word[i] == '_') {
@@ -399,7 +417,18 @@ void game_hint(Game &game) {
                     game.hidden_word[j] = alphabet;
                 }
             }
-            if (game.total_guessed < 26)
+            bool already_guessed = false;
+
+            for (int j = 0; j < game.total_guessed; j++)
+            {
+                if (game.guessed_alphabets[j] == alphabet)
+                {
+                    already_guessed = true;
+                    break;
+                }
+            }
+
+            if (!already_guessed && game.total_guessed < 26)
             {
                 game.guessed_alphabets[game.total_guessed] = alphabet;
                 game.total_guessed++;
