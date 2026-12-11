@@ -27,6 +27,13 @@ struct Statistics {
     int total_wrong_guesses=0;
 };
 
+struct MathQuestion
+{
+    string category;
+    string question;
+    int answer;
+};
+
 void update_statistics(Statistics &stats, const Game &game, bool won);
 void show_statistics(const Statistics &stats);
 void start_game(Game &game, char word[], char category[]);
@@ -42,6 +49,7 @@ void main_menu();
 bool read_int(int &value);
 void two_player_mode(Statistics &stats);
 void game_hint(Game &game);
+void number_guessing_mode(Statistics &stats);
 
 
 void update_statistics(Statistics &stats, const Game &game, bool won) {
