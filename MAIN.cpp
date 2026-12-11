@@ -211,6 +211,107 @@ void show_categories(Word words[], int count) {
 
 }
 
+void play_number_game(MathQuestion questions[],int count ,string category,Statistics &stats) {
+    int selected_questions[5],selected_count = 0,choice;
+    while (selected_count < 5)
+    {
+        choice = rand() %count;
+        if (questions[choice].category == category)
+        {
+            bool already_selected = false;
+            for (int i = 0; i < selected_count; i++)
+            {
+                if (selected_questions[i] == choice)
+                {
+                    already_selected = true;
+                    break;
+                }
+            }
+
+            if (!already_selected)
+            {
+                selected_questions[selected_count] = choice;
+                selected_count++;
+            }
+        }
+    }
+
+    int wrong = 0;
+    bool won = true;
+    for (int i = 0; i < 5; i++)
+    {
+        cout << "\nQuestion " << i + 1 << " of 5\n";
+        cout << questions[selected_questions[i]].question << endl;
+
+        int answer;
+
+        cout << "Enter your answer: ";
+        cin >> answer;
+
+        if (answer == questions[selected_questions[i]].answer)
+        {
+            cout << "Correct answer!\n";
+        }
+        else
+        {
+            wrong++;
+            cout << "Wrong answer!\n";
+
+            print_hangman(wrong);
+
+            cout << "Correct answer: "
+                 << questions[selected_questions[i]].answer << endl;
+
+            if (wrong == 6)
+            {
+                won = false;
+                break;
+            }
+        }
+    }
+
+    if (won)
+        cout << "\nCongratulations! You completed all 5 questions!\n";
+    else
+        cout << "\nGame Over! You reached 6 wrong answers.\n";
+    stats.total_games++;
+
+    if (won)
+        stats.games_won++;
+    else
+        stats.games_lost++;
+
+    stats.total_wrong_guesses += wrong;
+}
+
+void number_guessing_mode(Statistics &stats) {
+    MathQuestion question[MAX];
+    int count=load_math_questions(question);
+    if (count==0) {
+        cout<<"NO MATH QUESTIONS FOUND"<<endl;
+        return;
+    }
+    show_math_categories(question, count);
+    string category;
+    cout<<endl;
+    cout<<" ENTER CATEGORY YOU WANT TO PLAY: "<<endl;
+    cin>>category;
+    bool found=false;
+    for (int i=0;i<count;i++) {
+        if (question[i].category==category) {
+            found=true;
+            break;
+        }
+    }
+    if (!found){
+        cout<<"INVALID CATEGORY"<<endl;
+        return;
+
+    }
+    play_number_game(question,count,category,stats);
+}
+
+
 void print_hangman(int wrong)
 {
     cout << endl;
