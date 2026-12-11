@@ -50,6 +50,10 @@ bool read_int(int &value);
 void two_player_mode(Statistics &stats);
 void game_hint(Game &game);
 void number_guessing_mode(Statistics &stats);
+int load_math_questions(MathQuestion questions[]);
+void show_math_categories(MathQuestion questions[], int count);
+
+
 
 
 void update_statistics(Statistics &stats, const Game &game, bool won) {
@@ -451,6 +455,51 @@ void game_hint(Game &game) {
     }
 
 }
+
+int load_math_questions(MathQuestion questions[])
+{
+    ifstream file("numbers.txt");
+    if (!file)
+    {
+        cout << "Unable to open numbers.txt!" << endl;
+        return 0;
+    }
+    int count = 0;
+    while (count < MAX &&
+           getline(file, questions[count].category, ':'))
+    {
+        if (!getline(file, questions[count].question, ':')) {
+            break;
+        }
+        file >> questions[count].answer;
+        file.ignore(1000, '\n');
+        count++;
+    }
+    file.close();
+    return count;
+}
+
+void show_math_categories(MathQuestion questions[], int count)
+{
+    cout <<endl<< "MATH QUESTION CATEGORIES:"<<endl;
+    for (int i = 0; i < count; i++)
+    {
+        bool already_shown = false;
+        for (int j = 0; j < i; j++)
+        {
+            if (questions[i].category == questions[j].category)
+            {
+                already_shown = true;
+                break;
+            }
+        }
+        if (!already_shown)
+        {
+            cout << questions[i].category << endl;
+        }
+    }
+}
+
 
 int main()
 {
