@@ -34,6 +34,13 @@ struct MathQuestion
     int answer;
 };
 
+struct GeneralQuestion
+{
+    char category[30];
+    char question[200];
+    char answer[100];
+};
+
 void update_statistics(Statistics &stats, const Game &game, bool won);
 void show_statistics(const Statistics &stats);
 void start_game(Game &game, char word[], char category[]);
@@ -53,7 +60,8 @@ void number_guessing_mode(Statistics &stats);
 int load_math_questions(MathQuestion questions[]);
 void show_math_categories(MathQuestion questions[], int count);
 void play_number_game(MathQuestion questions[], int count, string category, Statistics &stats);
-
+int load_general_questions(GeneralQuestion general_questions[]);
+void show_general_question_categories(GeneralQuestion general_questions[], int count);
 
 
 
@@ -228,7 +236,6 @@ void play_number_game(MathQuestion questions[],int count ,string category,Statis
                     break;
                 }
             }
-
             if (!already_selected)
             {
                 selected_questions[selected_count] = choice;
@@ -236,33 +243,26 @@ void play_number_game(MathQuestion questions[],int count ,string category,Statis
             }
         }
     }
-
     int wrong = 0;
     bool won = true;
     for (int i = 0; i < 5; i++)
     {
-        cout << "\nQuestion " << i + 1 << " of 5\n";
+        cout <<endl<< "Question " << i + 1 << " of 5"<<endl;
         cout << questions[selected_questions[i]].question << endl;
-
         int answer;
-
         cout << "Enter your answer: ";
         cin >> answer;
-
         if (answer == questions[selected_questions[i]].answer)
         {
-            cout << "Correct answer!\n";
+            cout << "Correct answer!"<<endl;
         }
         else
         {
             wrong++;
-            cout << "Wrong answer!\n";
-
+            cout << "Wrong answer!"<<endl;
             print_hangman(wrong);
-
             cout << "Correct answer: "
                  << questions[selected_questions[i]].answer << endl;
-
             if (wrong == 6)
             {
                 won = false;
@@ -270,13 +270,11 @@ void play_number_game(MathQuestion questions[],int count ,string category,Statis
             }
         }
     }
-
     if (won)
-        cout << "\nCongratulations! You completed all 5 questions!\n";
+        cout <<endl<< "Congratulations! You completed all 5 questions!"<<endl;
     else
-        cout << "\nGame Over! You reached 6 wrong answers.\n";
+        cout <<endl<< "Game Over! You reached 6 wrong answers."<<endl;
     stats.total_games++;
-
     if (won)
         stats.games_won++;
     else
@@ -602,6 +600,44 @@ void show_math_categories(MathQuestion questions[], int count)
     }
 }
 
+int load_general_questions(GeneralQuestion general_questions[])
+{
+    ifstream file("questions.txt");
+    if (!file)
+    {
+        cout << "Error opening in questions.txt!" << endl;
+        return 0;
+    }
+    int count = 0;
+    while (count < MAX &&file.getline(general_questions[count].category, 30, '|') &&file.getline(general_questions[count].question, 200, '|') &&file.getline(general_questions[count].answer, 100))
+    {
+        count++;
+    }
+    file.close();
+    return count;
+}
+
+void show_general_question_categories(GeneralQuestion general_questions[], int count)
+{
+    cout<<endl;
+    cout << "Available Categories:"<<endl;
+    for (int i = 0; i < count; i++)
+    {
+        bool already_displayed = false;
+        for (int j = 0; j < i; j++)
+        {
+            if (strcmp(general_questions[i].category,general_questions[j].category) == 0)
+            {
+                already_displayed = true;
+                break;
+            }
+        }
+        if (!already_displayed)
+        {
+            cout << general_questions[i].category << endl;
+        }
+    }
+}
 
 int main()
 {
