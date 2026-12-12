@@ -62,7 +62,7 @@ void show_math_categories(MathQuestion questions[], int count);
 void play_number_game(MathQuestion questions[], int count, string category, Statistics &stats);
 int load_general_questions(GeneralQuestion general_questions[]);
 void show_general_question_categories(GeneralQuestion general_questions[], int count);
-
+void select_random_general_question(GeneralQuestion general_questions[], int count,char selected_category[],int selected_indexes[]);
 
 
 void update_statistics(Statistics &stats, const Game &game, bool won) {
@@ -361,7 +361,58 @@ void print_hangman(int wrong)
     cout << "_|_________" << endl;
 }
 
+void select_random_general_questions(
+    GeneralQuestion general_questions[],
+    int count,
+    char selected_category[],
+    int selected_indexes[])
+{
+    int available_indexes[MAX];
+    int available_count = 0;
+    for (int i=0;i<count; i++)
+    {
+        if (strcmp(general_questions[i].category, selected_category) == 0)
+        {
+            available_indexes[available_count]=i;
+            available_count++;
+        }
+    }
+    for (int i=0;i<5;i++)
+    {
+        int random_index=rand()%available_count;
+        selected_indexes[i]=available_indexes[random_index];
+        available_indexes[random_index]=available_indexes[available_count - 1];
+        available_count--;
+    }
+}
 
+bool check_general_question_answer(Game &game, GeneralQuestion general_question)
+{
+    char user_answer[100];
+    cout <<"YOUR ANSWER: ";
+    cin.ignore(1000, '\n');
+    cin.getline(user_answer, 100);
+    for (int i = 0; user_answer[i] != '\0'; i++)
+    {
+        if (user_answer[i]>='a' && user_answer[i]<='z')
+        {
+            user_answer[i] = user_answer[i] - 32;
+        }
+    }
+    if (strcmp(user_answer, general_question.answer)== 0)
+    {
+        cout<<"CORRECT ANSWER!"<<endl;
+        return true;
+    }
+    else
+    {
+        cout<<"WRONG ANSWER!"<<endl;
+        cout<<"CORRECT ANSWER: "<<general_question.answer << endl;
+        game.total_wrong++;
+        print_hangman(game.total_wrong);
+        return false;
+    }
+}
 
 
 void computer_mode(Statistics &stats) {
@@ -449,6 +500,7 @@ bool read_int(int &value)
     cin.ignore(1000, '\n');
     return false;
 }
+
 
 
 void two_player_mode(Statistics &stats) {
