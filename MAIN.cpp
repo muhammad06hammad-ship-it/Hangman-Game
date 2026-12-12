@@ -3,6 +3,7 @@
 #include<cstring>
 #include<cstdlib>
 #include<ctime>
+#include <string>
 using namespace std;
  const int MAX = 100;
 struct Word
@@ -62,8 +63,9 @@ void show_math_categories(MathQuestion questions[], int count);
 void play_number_game(MathQuestion questions[], int count, string category, Statistics &stats);
 int load_general_questions(GeneralQuestion general_questions[]);
 void show_general_question_categories(GeneralQuestion general_questions[], int count);
-void select_random_general_question(GeneralQuestion general_questions[], int count,char selected_category[],int selected_indexes[]);
-
+void select_random_general_questions(GeneralQuestion general_questions[], int count,char selected_category[],int selected_indexes[]);
+bool check_general_question_answer(Game &game, GeneralQuestion general_question);
+void general_questions_mode(Game &game);
 
 void update_statistics(Statistics &stats, const Game &game, bool won) {
     stats.total_games++;
@@ -361,11 +363,7 @@ void print_hangman(int wrong)
     cout << "_|_________" << endl;
 }
 
-void select_random_general_questions(
-    GeneralQuestion general_questions[],
-    int count,
-    char selected_category[],
-    int selected_indexes[])
+void select_random_general_questions(GeneralQuestion general_questions[],int count,char selected_category[],int selected_indexes[])
 {
     int available_indexes[MAX];
     int available_count = 0;
@@ -414,6 +412,51 @@ bool check_general_question_answer(Game &game, GeneralQuestion general_question)
     }
 }
 
+void general_questions_mode(Game &game)
+{
+    game.total_wrong = 0;
+    GeneralQuestion general_questions[MAX];
+    int count;
+    count = load_general_questions(general_questions);
+    if (count == 0)
+    {
+        cout << "No questions available :( !"<<endl;
+        return;
+    }
+    show_general_question_categories(general_questions, count);
+    char selected_category[30];
+    cout<<endl;
+    cout << "Enter category: ";
+    cin.ignore(1000, '\n');
+    cin.getline(selected_category, 30);
+    int selected_indexes[5];
+    select_random_general_questions(general_questions, count, selected_category, selected_indexes);
+    for (int i = 0; i < 5; i++)
+    {
+        if (game.total_wrong >= 6)
+        {
+            cout <<endl<< "GAME OVER!"<<endl;
+            break;
+        }
+        cout <<endl<<"========== QUESTION# " << i + 1 << " =========="<<endl;
+        cout << general_questions[selected_indexes[i]].question << endl;
+
+        bool correct;
+        correct = check_general_question_answer(game, general_questions[selected_indexes[i]]);
+        if (correct)
+        {
+            cout << "YOU ANSWERED CORRECTLY!"<<endl;
+        }
+    }
+    if (game.total_wrong >= 6)
+    {
+        cout <<endl <<"YOU LOST , SO SAD :( !"<<endl;
+    }
+    else
+    {
+        cout << "THIS MODE COMPLETED,BOOM!.YOU ANSWERED ALL THE QUESTIONS CORRECTLY!"<<endl;
+    }
+}
 
 void computer_mode(Statistics &stats) {
     Game game;
