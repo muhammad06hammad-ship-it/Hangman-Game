@@ -65,7 +65,7 @@ int load_general_questions(GeneralQuestion general_questions[]);
 void show_general_question_categories(GeneralQuestion general_questions[], int count);
 void select_random_general_questions(GeneralQuestion general_questions[], int count,char selected_category[],int selected_indexes[]);
 bool check_general_question_answer(Game &game, GeneralQuestion general_question);
-void general_questions_mode(Game &game);
+void general_questions_mode(Game &game, Statistics &stats);
 
 void update_statistics(Statistics &stats, const Game &game, bool won) {
     stats.total_games++;
@@ -222,67 +222,90 @@ void show_categories(Word words[], int count) {
 
 }
 
-void play_number_game(MathQuestion questions[],int count ,string category,Statistics &stats) {
-    int selected_questions[5],selected_count = 0,choice;
-    while (selected_count < 5)
+void play_number_game(MathQuestion questions[],int count,string category,Statistics &stats) {
+    int selected_questions[5],selected_count=0,choice;
+    while(selected_count<5)
     {
-        choice = rand() %count;
-        if (questions[choice].category == category)
+        choice=rand()%count;
+        if(questions[choice].category==category)
         {
-            bool already_selected = false;
-            for (int i = 0; i < selected_count; i++)
+            bool already_selected=false;
+            for(int i=0;i<selected_count;i++)
             {
-                if (selected_questions[i] == choice)
+                if(selected_questions[i]==choice)
                 {
-                    already_selected = true;
+                    already_selected=true;
                     break;
                 }
             }
-            if (!already_selected)
+            if(!already_selected)
             {
-                selected_questions[selected_count] = choice;
+                selected_questions[selected_count]=choice;
                 selected_count++;
             }
         }
     }
-    int wrong = 0;
-    bool won = true;
-    for (int i = 0; i < 5; i++)
+    int wrong=0;
+    bool won=true;
+    for(int i=0;i<5;i++)
     {
-        cout <<endl<< "Question " << i + 1 << " of 5"<<endl;
-        cout << questions[selected_questions[i]].question << endl;
-        int answer;
-        cout << "Enter your answer: ";
-        cin >> answer;
-        if (answer == questions[selected_questions[i]].answer)
+        cout<<endl<<"Question "<<i+1<<" of 5"<<endl;
+        cout<<questions[selected_questions[i]].question<<endl;
+        bool correct=false;
+        while(!correct && wrong<6)
         {
-            cout << "Correct answer!"<<endl;
-        }
-        else
-        {
-            wrong++;
-            cout << "Wrong answer!"<<endl;
-            print_hangman(wrong);
-            cout << "Correct answer: "
-                 << questions[selected_questions[i]].answer << endl;
-            if (wrong == 6)
+            int answer;
+            cout<<"Enter your answer: ";
+            cin>>answer;
+            if(!(cin>>answer))
             {
-                won = false;
+                cin.clear();
+                cin.ignore(1000,'\n');
+                cout<<"Please enter numbers only!"<<endl;
+                continue;
+            }
+
+            if(answer==questions[selected_questions[i]].answer)
+            {
+                cout<<"Correct answer!"<<endl;
+                correct=true;
+            }
+            else
+            {
+                wrong++;
+                cout<<"Wrong answer! Try again."<<endl;
+                print_hangman(wrong);
+            }
+
+            if(wrong==6)
+            {
+                won=false;
                 break;
             }
         }
+        if(!won)
+        {
+            break;
+        }
     }
-    if (won)
-        cout <<endl<< "Congratulations! You completed all 5 questions!"<<endl;
-    else
-        cout <<endl<< "Game Over! You reached 6 wrong answers."<<endl;
-    stats.total_games++;
-    if (won)
-        stats.games_won++;
-    else
-        stats.games_lost++;
 
-    stats.total_wrong_guesses += wrong;
+    if(won) {
+        cout<<endl<<"Congratulations! You completed all 5 questions!"<<endl;
+    }
+    else {
+        cout<<endl<<"Game Over! You reached 6 wrong answers."<<endl;
+    }
+
+    stats.total_games++;
+
+    if(won) {
+        stats.games_won++;
+    }
+    else {
+        stats.games_lost++;
+    }
+
+    stats.total_wrong_guesses+=wrong;
 }
 
 void number_guessing_mode(Statistics &stats) {
@@ -388,16 +411,15 @@ bool check_general_question_answer(Game &game, GeneralQuestion general_question)
 {
     char user_answer[100];
     cout <<"YOUR ANSWER: ";
-    cin.ignore(1000, '\n');
     cin.getline(user_answer, 100);
-    for (int i = 0; user_answer[i] != '\0'; i++)
+    for (int i = 0; user_answer[i] !='\0'; i++)
     {
         if (user_answer[i]>='a' && user_answer[i]<='z')
         {
-            user_answer[i] = user_answer[i] - 32;
+            user_answer[i]=user_answer[i]-32;
         }
     }
-    if (strcmp(user_answer, general_question.answer)== 0)
+    if (strcmp(user_answer,general_question.answer)== 0)
     {
         cout<<"CORRECT ANSWER!"<<endl;
         return true;
@@ -405,20 +427,19 @@ bool check_general_question_answer(Game &game, GeneralQuestion general_question)
     else
     {
         cout<<"WRONG ANSWER!"<<endl;
-        cout<<"CORRECT ANSWER: "<<general_question.answer << endl;
+        cout<<"CORRECT ANSWER: "<<general_question.answer<<endl;
         game.total_wrong++;
         print_hangman(game.total_wrong);
         return false;
     }
 }
 
-void general_questions_mode(Game &game)
-{
-    game.total_wrong = 0;
+void general_questions_mode(Game &game, Statistics &stats){
+    game.total_wrong=0;
     GeneralQuestion general_questions[MAX];
     int count;
     count = load_general_questions(general_questions);
-    if (count == 0)
+    if (count==0)
     {
         cout << "No questions available :( !"<<endl;
         return;
@@ -427,28 +448,45 @@ void general_questions_mode(Game &game)
     char selected_category[30];
     cout<<endl;
     cout << "Enter category: ";
-    cin.ignore(1000, '\n');
     cin.getline(selected_category, 30);
+    to_upper_case(selected_category);
+    int category_count=0;
+
+    for(int i=0;i<count;i++)
+    {
+        if(strcmp(general_questions[i].category,selected_category)==0)
+        {
+            category_count++;
+        }
+    }
+    if(category_count<5)
+    {
+        cout<<"INVALID CATEGORY OR NOT ENOUGH QUESTIONS! -_- "<<endl;
+        return;
+    }
     int selected_indexes[5];
     select_random_general_questions(general_questions, count, selected_category, selected_indexes);
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i<5; i++)
     {
-        if (game.total_wrong >= 6)
+        if (game.total_wrong >=6)
         {
-            cout <<endl<< "GAME OVER!"<<endl;
+            cout <<endl<< "GAME OVER! -_- "<<endl;
             break;
         }
         cout <<endl<<"========== QUESTION# " << i + 1 << " =========="<<endl;
         cout << general_questions[selected_indexes[i]].question << endl;
 
-        bool correct;
-        correct = check_general_question_answer(game, general_questions[selected_indexes[i]]);
-        if (correct)
+        bool correct=false;
+        while(!correct && game.total_wrong<6)
         {
-            cout << "YOU ANSWERED CORRECTLY!"<<endl;
+            correct=check_general_question_answer(game, general_questions[selected_indexes[i]]);
+        }
+        if(correct)
+        {
+            cout<<"YOU ANSWERED CORRECTLY!"<<endl;
         }
     }
-    if (game.total_wrong >= 6)
+    if (game.total_wrong >=6)
     {
         cout <<endl <<"YOU LOST , SO SAD :( !"<<endl;
     }
@@ -456,6 +494,7 @@ void general_questions_mode(Game &game)
     {
         cout << "THIS MODE COMPLETED,BOOM!.YOU ANSWERED ALL THE QUESTIONS CORRECTLY!"<<endl;
     }
+    update_statistics(stats, game, game.total_wrong < 6);
 }
 
 void computer_mode(Statistics &stats) {
@@ -514,18 +553,19 @@ void computer_mode(Statistics &stats) {
 
 void main_menu() {
     cout<<endl;
-    cout << "===== HANGMAN GAME ====="<<endl;
+    cout<<"===== HANGMAN GAME ====="<<endl;
     cout<<"------------------------------"<<endl;
-    cout << "1. Play Game"<<endl;
-    cout << "2. Display Categories"<<endl;
-    cout << "3. Two Player Mode" << endl;
-    cout << "4. Computer Mode" << endl;
-    cout << "5. Game Statistics" << endl;
-    cout << "6. Exit" << endl;
-    cout<<"-------------------------------"<<endl;
-    cout << "Enter choice: ";
+    cout<<"1. Play Game"<<endl;
+    cout<<"2. Display Categories"<<endl;
+    cout<<"3. Two Player Mode"<<endl;
+    cout<<"4. Computer Mode"<<endl;
+    cout<<"5. Number Guessing Mode"<<endl;
+    cout<<"6. General Questions Mode"<<endl;
+    cout<<"7. Game Statistics"<<endl;
+    cout<<"8. Exit"<<endl;
+    cout<<"------------------------------"<<endl;
+    cout<<"Enter choice: ";
 }
-
 bool read_int(int &value)
 {
     if (cin >> value)
@@ -700,7 +740,7 @@ int load_general_questions(GeneralQuestion general_questions[])
     ifstream file("questions.txt");
     if (!file)
     {
-        cout << "Error opening in questions.txt!" << endl;
+        cout <<"Error opening in questions.txt!" <<endl;
         return 0;
     }
     int count = 0;
@@ -753,15 +793,15 @@ int main()
             continue;
         }
 
-        if (choice < 1 || choice > 6)
+        if (choice < 1 || choice > 8)
         {
             cout << "Please enter a valid choice!" << endl;
             continue;
         }
 
-        if (choice == 6)
+        if (choice == 8)
         {
-            cout << "GAME END!-THANKS FOR PLAYING!" << endl;
+            cout << "GAME END!-THANKS FOR PLAYING! (^_^) " << endl;
             break;
         }
 
@@ -769,7 +809,7 @@ int main()
         case 1: {
             if (count == 0)
             {
-                cout << "No words available!" << endl;
+                cout<<"No words available!"<<endl;
                 break;
             }
             int random_number=rand()%count;
@@ -841,11 +881,19 @@ int main()
             computer_mode(stats);
             break;
         }
-        case 5:
-        {
+        case 5: {
+            number_guessing_mode(stats);
+            break;
+        }
+        case 6: {
+            general_questions_mode(game, stats);
+            break;
+        }
+        case 7: {
             show_statistics(stats);
             break;
-         }
+        }
+
         }
     }
 
