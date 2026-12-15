@@ -256,7 +256,6 @@ void play_number_game(MathQuestion questions[],int count,string category,Statist
         {
             int answer;
             cout<<"Enter your answer: ";
-            cin>>answer;
             if(!(cin>>answer))
             {
                 cin.clear();
@@ -320,17 +319,20 @@ void number_guessing_mode(Statistics &stats) {
     cout<<endl;
     cout<<" ENTER CATEGORY YOU WANT TO PLAY: "<<endl;
     cin>>category;
-    bool found=false;
-    for (int i=0;i<count;i++) {
-        if (question[i].category==category) {
-            found=true;
-            break;
+    int category_count=0;
+
+    for(int i=0;i<count;i++)
+    {
+        if(question[i].category==category)
+        {
+            category_count++;
         }
     }
-    if (!found){
-        cout<<"INVALID CATEGORY"<<endl;
-        return;
 
+    if(category_count<5)
+    {
+        cout<<"NOT ENOUGH QUESTIONS IN THIS CATEGORY!"<<endl;
+        return;
     }
     play_number_game(question,count,category,stats);
 }
@@ -448,6 +450,7 @@ void general_questions_mode(Game &game, Statistics &stats){
     char selected_category[30];
     cout<<endl;
     cout << "Enter category: ";
+    cin.ignore(1000,'\n');
     cin.getline(selected_category, 30);
     to_upper_case(selected_category);
     int category_count=0;
@@ -746,6 +749,7 @@ int load_general_questions(GeneralQuestion general_questions[])
     int count = 0;
     while (count < MAX &&file.getline(general_questions[count].category, 30, '|') &&file.getline(general_questions[count].question, 200, '|') &&file.getline(general_questions[count].answer, 100))
     {
+        to_upper_case(general_questions[count].answer);
         count++;
     }
     file.close();
