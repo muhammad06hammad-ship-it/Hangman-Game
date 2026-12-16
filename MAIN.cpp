@@ -450,7 +450,6 @@ void general_questions_mode(Game &game, Statistics &stats){
     char selected_category[30];
     cout<<endl;
     cout << "Enter category: ";
-    cin.ignore(1000,'\n');
     cin.getline(selected_category, 30);
     to_upper_case(selected_category);
     int category_count=0;
