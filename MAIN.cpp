@@ -20,6 +20,7 @@ struct Game {
     char guessed_alphabets[26];
     int total_guessed;
     int total_wrong;
+    int total_hints;
 };
 
 struct Statistics {
@@ -124,6 +125,7 @@ void start_game(Game &game,char word[],char category[]) {
     game.hidden_word[len]='\0';
     game.total_guessed=0;
     game.total_wrong=0;
+    game.total_hints=0;
     for (int i = 0; i < 26; i++)
     {
         game.guessed_alphabets[i] = '\0';
@@ -684,16 +686,24 @@ void two_player_mode(Statistics &stats) {
 
 }
 
+
 void game_hint(Game &game) {
     if (game.total_wrong >= 6 || check_win(game))
     {
         cout << "No hint available! The game is over." << endl;
         return;
     }
+    if (game.total_hints >= 3)
+    {
+        cout << "You have already used all 3 hints!" << endl;
+        return;
+    }
     bool given_hint=false;
+
     for (int i=0;game.secret_word[i]!='\0';i++) {
         if (game.hidden_word[i] == '_') {
             char alphabet=game.secret_word[i];
+
             for (int j=0;game.secret_word[j]!='\0';j++) {
                 if (game.secret_word[j] == alphabet) {
                     game.hidden_word[j] = alphabet;
@@ -709,15 +719,16 @@ void game_hint(Game &game) {
                     break;
                 }
             }
-
             if (!already_guessed && game.total_guessed < 26)
             {
                 game.guessed_alphabets[game.total_guessed] = alphabet;
                 game.total_guessed++;
             }
             game.total_wrong++;
+            game.total_hints++;
             cout<<"THE SECRET ALPHABET IS: "<<alphabet<<endl;
             cout<<"You used one hint. One wrong attempt added!"<<endl;
+            cout<<"HINTS USED: "<<game.total_hints<<"/3"<<endl;
             print_hangman(game.total_wrong);
             given_hint = true;
             break;
@@ -726,7 +737,6 @@ void game_hint(Game &game) {
     if (!given_hint) {
         cout<<"THE WHOLE WORD IS ALREADY GUESSED!, NO HINT AVAILABLE"<<endl;
     }
-
 }
 
 
