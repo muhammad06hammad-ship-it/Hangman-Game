@@ -4,6 +4,7 @@
 #include<cstdlib>
 #include<ctime>
 #include <string>
+#include<windows.h>
 using namespace std;
  const int MAX = 100;
 struct Word
@@ -567,8 +568,10 @@ void computer_mode(Statistics &stats) {
                 }
             }
         }while (already_guessed);
+        Sleep(1500);
         cout<<endl<<"Computer guesses: "<<alphabet<<endl;
         guess_alphabet(game,alphabet);
+        Sleep(1000);
     }
     show_word(game);
     print_hangman(game.total_wrong);
