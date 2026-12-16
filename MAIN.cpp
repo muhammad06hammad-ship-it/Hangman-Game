@@ -737,17 +737,20 @@ void show_math_categories(MathQuestion questions[], int count)
     }
 }
 
+
 int load_general_questions(GeneralQuestion general_questions[])
 {
     ifstream file("questions.txt");
+
     if (!file)
     {
-        cout <<"Error opening in questions.txt!" <<endl;
+        cout<<"Error opening in questions.txt!"<<endl;
         return 0;
     }
-    int count = 0;
-    while (count < MAX &&file.getline(general_questions[count].category, 30, '|') &&file.getline(general_questions[count].question, 200, '|') &&file.getline(general_questions[count].answer, 100))
+    int count=0;
+    while(count<MAX &&file.getline(general_questions[count].category,30,'|') &&file.getline(general_questions[count].question,200,'|') &&file.getline(general_questions[count].answer,100))
     {
+        to_upper_case(general_questions[count].category);
         to_upper_case(general_questions[count].answer);
         count++;
     }
