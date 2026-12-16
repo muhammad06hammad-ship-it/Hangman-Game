@@ -715,8 +715,11 @@ void game_hint(Game &game) {
                 game.guessed_alphabets[game.total_guessed] = alphabet;
                 game.total_guessed++;
             }
-            cout<<"THE SECRET ALPHABET IS :"<<alphabet<<endl;
-            given_hint=true;
+            game.total_wrong++;
+            cout<<"THE SECRET ALPHABET IS: "<<alphabet<<endl;
+            cout<<"You used one hint. One wrong attempt added!"<<endl;
+            print_hangman(game.total_wrong);
+            given_hint = true;
             break;
         }
     }
