@@ -69,6 +69,12 @@ void select_random_general_questions(GeneralQuestion general_questions[], int co
 bool check_general_question_answer(Game &game, GeneralQuestion general_question);
 void general_questions_mode(Game &game, Statistics &stats);
 
+void set_color(int color)
+{
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+}
+
+
 void clean_category(char category[])
 {
     int start=0;
@@ -375,51 +381,36 @@ void number_guessing_mode(Statistics &stats)
 void print_hangman(int wrong)
 {
     cout << endl;
-    cout << "__________" << endl;
-    cout << " |/     |" << endl;
 
+    set_color(11);
+    cout << "       __________" << endl;
+    cout << "        |/     |" << endl;
+
+    set_color(14);
     if (wrong >= 1) {
-        cout << " |      O" << endl;
+        cout << "        |      O" << endl;
     }
     else {
-        cout << " |" << endl;
+        cout << "        |" << endl;
     }
-    cout << " |     ";
-
-    if (wrong >= 3) {
-        cout << "/";
-    }
-    else {
-        cout << " ";
-    }
-    if (wrong >= 2) {
-        cout << "|";
-    }
-    else {
-        cout << " ";
-    }
-
-    if (wrong >= 4) {
-        cout << "\\";
-    }
+    set_color(10);
+    cout << "        |     ";
+    if (wrong >= 3) cout << "/";
+    else cout << " ";
+    if (wrong >= 2) cout << "|";
+    else cout << " ";
+    if (wrong >= 4) cout << "\\";
     cout << endl;
-
-    cout << " |     ";
-
-    if (wrong >= 5) {
-        cout << "/";
-    }
-    else {
-        cout << " ";
-    }
+    cout << "        |     ";
+    if (wrong >= 5) cout << "/";
+    else cout << " ";
     cout << " ";
-
-    if (wrong >= 6) {
-        cout << "\\";
-    }
+    if (wrong >= 6) cout << "\\";
     cout << endl;
-    cout << " |" << endl;
-    cout << "_|_________" << endl;
+    set_color(11);
+    cout << "        |" << endl;
+    cout << "       _|_________" << endl;
+    set_color(15);
 }
 
 void select_random_general_questions(GeneralQuestion general_questions[],int count,char selected_category[],int selected_indexes[])
@@ -589,9 +580,14 @@ void computer_mode(Statistics &stats) {
 }
 
 void main_menu() {
-    cout<<endl;
-    cout<<"===== HANGMAN GAME ====="<<endl;
-    cout<<"------------------------------"<<endl;
+    set_color(11);
+    cout << "\n";
+    cout << "========================================\n";
+    cout << "             HANGMAN GAME               \n";
+    cout << "========================================\n";
+    set_color(14);
+    cout << "              MAIN MENU                 \n";
+    set_color(10);
     cout<<"1. Play Game"<<endl;
     cout<<"2. Display Categories"<<endl;
     cout<<"3. Two Player Mode"<<endl;
@@ -599,8 +595,11 @@ void main_menu() {
     cout<<"5. Number Guessing Mode"<<endl;
     cout<<"6. General Questions Mode"<<endl;
     cout<<"7. Game Statistics"<<endl;
+    set_color(12);
     cout<<"8. Exit"<<endl;
-    cout<<"------------------------------"<<endl;
+    set_color(11);
+    cout<<"========================================\n"<<endl;
+    set_color(15);
     cout<<"Enter choice: ";
 }
 bool read_int(int &value)
