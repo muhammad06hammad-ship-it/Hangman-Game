@@ -286,6 +286,7 @@ int load_words(Word words[])
             break;
         }
 
+        clean_category(words[count].category);
         to_upper_case(words[count].word);
 
         count++;
@@ -799,6 +800,7 @@ void game_hint(Game &game) {
             char alphabet=game.secret_word[i];
 
             for (int j=0;game.secret_word[j]!='\0';j++) {
+
                 if (game.secret_word[j] == alphabet) {
                     game.hidden_word[j] = alphabet;
                 }
