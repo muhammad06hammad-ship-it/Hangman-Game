@@ -67,6 +67,30 @@ void select_random_general_questions(GeneralQuestion general_questions[], int co
 bool check_general_question_answer(Game &game, GeneralQuestion general_question);
 void general_questions_mode(Game &game, Statistics &stats);
 
+void clean_category(char category[])
+{
+    int start=0;
+    while(category[start]==' ')
+    {
+        start++;
+    }
+    int i=0;
+    while(category[start]!='\0')
+    {
+        category[i]=category[start];
+        i++;
+        start++;
+    }
+    category[i]='\0';
+    int len=strlen(category);
+    while(len>0 && category[len-1]==' ')
+    {
+        category[len-1]='\0';
+        len--;
+    }
+    to_upper_case(category);
+}
+
 void update_statistics(Statistics &stats, const Game &game, bool won) {
     stats.total_games++;
     stats.total_wrong_guesses += game.total_wrong;
@@ -428,8 +452,7 @@ bool check_general_question_answer(Game &game, GeneralQuestion general_question)
     }
     else
     {
-        cout<<"WRONG ANSWER!"<<endl;
-        cout<<"CORRECT ANSWER: "<<general_question.answer<<endl;
+        cout<<"WRONG ANSWER! TRY AGAIN."<<endl;
         game.total_wrong++;
         print_hangman(game.total_wrong);
         return false;
@@ -451,7 +474,7 @@ void general_questions_mode(Game &game, Statistics &stats){
     cout<<endl;
     cout << "Enter category: ";
     cin.getline(selected_category, 30);
-    to_upper_case(selected_category);
+    clean_category(selected_category);
     int category_count=0;
 
     for(int i=0;i<count;i++)
@@ -750,7 +773,7 @@ int load_general_questions(GeneralQuestion general_questions[])
     int count=0;
     while(count<MAX &&file.getline(general_questions[count].category,30,'|') &&file.getline(general_questions[count].question,200,'|') &&file.getline(general_questions[count].answer,100))
     {
-        to_upper_case(general_questions[count].category);
+        clean_category(general_questions[count].category);
         to_upper_case(general_questions[count].answer);
         count++;
     }
