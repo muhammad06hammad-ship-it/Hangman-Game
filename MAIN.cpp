@@ -331,20 +331,28 @@ void play_number_game(MathQuestion questions[],int count,string category,Statist
     stats.total_wrong_guesses+=wrong;
 }
 
-void number_guessing_mode(Statistics &stats) {
+
+void number_guessing_mode(Statistics &stats)
+{
     MathQuestion question[MAX];
     int count=load_math_questions(question);
-    if (count==0) {
+    if(count==0)
+    {
         cout<<"NO MATH QUESTIONS FOUND"<<endl;
         return;
     }
-    show_math_categories(question, count);
+    show_math_categories(question,count);
     string category;
-    cout<<endl;
-    cout<<" ENTER CATEGORY YOU WANT TO PLAY: "<<endl;
+    cout<<endl<<"ENTER CATEGORY YOU WANT TO PLAY: ";
     cin>>category;
+    for(int i=0;category[i]!='\0';i++)
+    {
+        if(category[i]>='a' && category[i]<='z')
+        {
+            category[i]-=32;
+        }
+    }
     int category_count=0;
-
     for(int i=0;i<count;i++)
     {
         if(question[i].category==category)
@@ -352,10 +360,9 @@ void number_guessing_mode(Statistics &stats) {
             category_count++;
         }
     }
-
     if(category_count<5)
     {
-        cout<<"NOT ENOUGH QUESTIONS IN THIS CATEGORY!"<<endl;
+        cout<<"INVALID CATEGORY OR NOT ENOUGH QUESTIONS!"<<endl;
         return;
     }
     play_number_game(question,count,category,stats);
@@ -716,46 +723,68 @@ void game_hint(Game &game) {
 
 }
 
+
+
 int load_math_questions(MathQuestion questions[])
 {
     ifstream file("numbers.txt");
     if (!file)
     {
-        cout << "Unable to open numbers.txt!" << endl;
+        cout<<"Unable to open numbers.txt!"<<endl;
         return 0;
     }
-    int count = 0;
-    while (count < MAX &&
-           getline(file, questions[count].category, ':'))
+    int count=0;
+    while(count<MAX && getline(file,questions[count].category,':'))
     {
-        if (!getline(file, questions[count].question, ':')) {
+        if(!getline(file,questions[count].question,':'))
+        {
             break;
         }
-        file >> questions[count].answer;
-        file.ignore(1000, '\n');
+        file>>questions[count].answer;
+        file.ignore(1000,'\n');
+        while(questions[count].category.length()>0 &&
+              questions[count].category[0]==' ')
+        {
+            questions[count].category.erase(0,1);
+        }
+        while(questions[count].category.length()>0 &&
+              questions[count].category[questions[count].category.length()-1]==' ')
+        {
+            questions[count].category.erase(questions[count].category.length()-1);
+        }
+        for(int i=0;questions[count].category[i]!='\0';i++)
+        {
+            if(questions[count].category[i]>='a' &&
+               questions[count].category[i]<='z')
+            {
+                questions[count].category[i]-=32;
+            }
+        }
         count++;
     }
     file.close();
     return count;
 }
 
-void show_math_categories(MathQuestion questions[], int count)
+
+
+void show_math_categories(MathQuestion questions[],int count)
 {
-    cout <<endl<< "MATH QUESTION CATEGORIES:"<<endl;
-    for (int i = 0; i < count; i++)
+    cout<<endl<<"MATH QUESTION CATEGORIES:"<<endl;
+    for(int i=0;i<count;i++)
     {
-        bool already_shown = false;
-        for (int j = 0; j < i; j++)
+        bool already_shown=false;
+        for(int j=0;j<i;j++)
         {
-            if (questions[i].category == questions[j].category)
+            if(questions[i].category==questions[j].category)
             {
-                already_shown = true;
+                already_shown=true;
                 break;
             }
         }
-        if (!already_shown)
+        if(!already_shown)
         {
-            cout << questions[i].category << endl;
+            cout<<questions[i].category<<endl;
         }
     }
 }
