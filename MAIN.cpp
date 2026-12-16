@@ -113,11 +113,19 @@ void update_statistics(Statistics &stats, const Game &game, bool won) {
 }
 
 void show_statistics(const Statistics &stats) {
-    cout << "\n===== GAME STATISTICS =====" << endl;
+    set_color(11);
+    cout << "\n================================" << endl;
+    cout << "        GAME STATISTICS         " << endl;
+    cout << "================================" << endl;
+    set_color(15);
     cout << "Total Games: " << stats.total_games << endl;
+    set_color(10);
     cout << "Games Won: " << stats.games_won << endl;
+    set_color(12);
     cout << "Games Lost: " << stats.games_lost << endl;
+    set_color(14);
     cout << "Total Wrong Guesses: " << stats.total_wrong_guesses << endl;
+    set_color(15);
 }
 
 
@@ -171,12 +179,15 @@ void guess_alphabet(Game &game, char alphabet) {
     }
 
     if (found) {
+        set_color(10);
         cout<<"CORRECT GUESS"<<endl;
     }
     else {
+        set_color(12);
         cout<<"WRONG GUESS"<<endl;
         game.total_wrong++;
     }
+    set_color(15);
 
 }
 
@@ -193,6 +204,55 @@ void show_word(const Game &game) {
     }
     cout<<endl;
     cout<<"WRONG GUESSES: "<<game.total_wrong<<"/6"<<endl;
+}
+
+void show_keyboard(const Game &game)
+{
+    set_color(14);
+    cout << "\n========== ALPHABET KEYBOARD ==========\n\n";
+    set_color(15);
+    for (char alphabet = 'A'; alphabet <= 'Z'; alphabet++)
+    {
+        bool guessed = false;
+        bool correct = false;
+        for (int i = 0; i < game.total_guessed; i++)
+        {
+            if (game.guessed_alphabets[i] == alphabet)
+            {
+                guessed = true;
+                break;
+            }
+        }
+        if (guessed)
+        {
+            for (int i = 0; game.secret_word[i] != '\0'; i++)
+            {
+                if (game.secret_word[i] == alphabet)
+                {
+                    correct = true;
+                    break;
+                }
+            }
+        }
+        if (guessed && correct)
+        {
+            set_color(10);         }
+        else if (guessed && !correct)
+        {
+            set_color(12);        }
+        else
+        {
+            set_color(15);
+        }
+        cout << " " << alphabet << " ";
+        if (alphabet == 'G'||alphabet == 'N' || alphabet == 'U')
+        {
+            cout << endl;
+        }
+    }
+    set_color(14);
+    cout <<"\n======================================\n";
+    set_color(15);
 }
 
 void to_upper_case(char word[])
@@ -378,6 +438,34 @@ void number_guessing_mode(Statistics &stats)
 }
 
 
+void welcome_screen()
+{
+    system("cls");
+
+    set_color(11);
+
+    cout << "\n";
+    cout << "============================================\n";
+    cout << "                                            \n";
+    cout << "       HHH   HHH   AAAAA   N   N  GGGGG     \n";
+    cout << "       HHH   HHH  AAAAAAA  NN  N  G         \n";
+    cout << "       HHHHHHHHH  AA   AA  N N N  G  GGG    \n";
+    cout << "       HHH   HHH  AAAAAAA  N  NN  G    G    \n";
+    cout << "       HHH   HHH  AA   AA  N   N   GGGGG    \n";
+    cout << "                                            \n";
+    cout << "              HANGMAN GAME                  \n";
+    cout << "============================================\n";
+    set_color(14);
+    cout << "\n          WELCOME TO THE GAME!\n";
+    set_color(10);
+    cout << "\n         Guess the word and WIN!\n";
+    set_color(15);
+    cout << "\n";
+    system("pause");
+}
+
+
+
 void print_hangman(int wrong)
 {
     cout << endl;
@@ -545,6 +633,7 @@ void computer_mode(Statistics &stats) {
     while (game.total_wrong<6 && !check_win(game)) {
         show_word(game);
         print_hangman(game.total_wrong);
+        show_keyboard(game);
         if (game.total_guessed >= 26)
         {
             break;
@@ -569,14 +658,17 @@ void computer_mode(Statistics &stats) {
     show_word(game);
     print_hangman(game.total_wrong);
     if (check_win(game)) {
+        set_color(10);
         cout<<endl<<"COMPUTER WINS!"<<endl;
         update_statistics(stats, game, true);
     }
     else {
+        set_color(12);
         cout<<endl<<"COMPUTER LOSES!"<<endl;
         cout<<"The actual word was: "<<game.secret_word<<endl;
         update_statistics(stats, game, false);
     }
+    set_color(15);
 }
 
 void main_menu() {
@@ -648,6 +740,7 @@ void two_player_mode(Statistics &stats) {
     while (game.total_wrong <6 && !check_win(game)) {
         show_word(game);
         print_hangman(game.total_wrong);
+        show_keyboard(game);
         char entered_word[30];
 
         cout << "Enter an alphabet (or ? for hint): ";
@@ -674,15 +767,17 @@ void two_player_mode(Statistics &stats) {
     print_hangman(game.total_wrong);
 
     if (check_win(game)) {
+        set_color(10);
         cout<<"PLAYER 2 WINS!!!"<<endl;
         update_statistics(stats, game, true);
     }
     else {
+        set_color(12);
         cout<<"PLAYER 2 LOSES!!!"<<endl;
         cout<<"The actual word was "<<game.secret_word<<endl;
         update_statistics(stats, game, false);
     }
-
+    set_color(15);
 }
 
 
@@ -854,6 +949,7 @@ int main()
     Game game;
     Statistics stats;
     int count = load_words(words);
+    welcome_screen();
     int choice=-1;
 
     while (true)
@@ -897,6 +993,7 @@ int main()
             while (game.total_wrong < 6 && !check_win(game)) {
                 show_word(game);
                 print_hangman(game.total_wrong);
+                show_keyboard(game);
 
                 char entered_word[30];
 
@@ -923,16 +1020,19 @@ int main()
 
             if (check_win(game))
             {
-                cout << "YOU WIN!"<<endl;
+                set_color(10);
+                cout << "\n******** YOU WIN! ********" << endl;
                 update_statistics(stats, game, true);
             }
             else
             {
-                cout << "YOU LOSE!"<<endl;
+                set_color(12);
+                cout << "\n******** YOU LOSE! ********" << endl;
                 cout << "The Actual word was: "
                      << game.secret_word << endl;
                 update_statistics(stats, game, false);
             }
+            set_color(15);
             break;
         }
         case 2: {
